@@ -320,7 +320,7 @@
 
           </div>
 
-          <form action="#" method="get">
+          <form action="/auth/login" method="post">
 
             <div class="mb-3">
 
@@ -340,7 +340,7 @@
                 </span>
 
                 <input
-                  type="email"
+                  name="email" type="email"
                   class="form-control"
                   placeholder="name@example.com"
                   required>
@@ -380,7 +380,7 @@
                 </span>
 
                 <input
-                  type="password"
+                  name="password" type="password" minlength="6"
                   class="form-control"
                   placeholder="••••••••"
                   required>
@@ -416,6 +416,7 @@
 
             </button>
 
+            <p class="mt-3 text-center" role="status"></p>
           </form>
 
           <p class="text-center small text-secondary mt-4 mb-0">
@@ -451,7 +452,7 @@
 
           </div>
 
-          <form action="#" method="get">
+          <form action="/auth/signup" method="post">
 
             <div class="mb-3">
 
@@ -471,7 +472,7 @@
                 </span>
 
                 <input
-                  type="text"
+                  name="name" type="text"
                   class="form-control"
                   placeholder="Abdul Haseeb"
                   required>
@@ -498,7 +499,7 @@
                 </span>
 
                 <input
-                  type="email"
+                  name="email" type="email"
                   class="form-control"
                   placeholder="name@example.com"
                   required>
@@ -525,9 +526,9 @@
                 </span>
 
                 <input
-                  type="password"
+                  name="password" type="password" minlength="6"
                   class="form-control"
-                  placeholder="Minimum 8 characters"
+                  placeholder="Minimum 6 characters"
                   required>
 
               </div>
@@ -580,6 +581,7 @@
 
             </button>
 
+            <p class="mt-3 text-center" role="status"></p>
           </form>
 
           <p class="text-center small text-secondary mt-4 mb-0">
@@ -620,6 +622,7 @@
 
   </footer>
 
+  <script type="module" src="/src/account.js"></script>
 </body>
 
 </html>

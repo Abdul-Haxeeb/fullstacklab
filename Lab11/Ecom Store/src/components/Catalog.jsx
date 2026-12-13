@@ -6,7 +6,7 @@ const groups = [
   { title: "Men's Grooming", categories: ['Grooming'], label: 'Grooming essentials' }
 ]
 
-export default function Catalog({ products, onAdd }) {
+export default function Catalog({ products, onAdd, savingCart }) {
   return (
     <section id="catalog" className="py-5 bg-white">
       <div className="container py-5">
@@ -43,7 +43,7 @@ export default function Catalog({ products, onAdd }) {
               {products
                 .filter(product => group.categories.includes(product.category))
                 .map(product => (
-                  <ProductCard key={product.id} isNew={product === products[0]} product={product} onAdd={onAdd} />
+                  <ProductCard key={product.id} isNew={product === products[0]} product={product} onAdd={onAdd} disabled={savingCart} />
                 ))}
             </div>
           </div>

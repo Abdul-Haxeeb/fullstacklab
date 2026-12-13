@@ -1,11 +1,11 @@
 import Stars from './Stars'
 
-export default function ProductCard({ product, onAdd, isNew }) {
+export default function ProductCard({ product, onAdd, isNew, disabled }) {
   return (
     <article className="product-card-item" id={isNew ? "newProduct" : undefined}>
       <div className="product-card">
         <div className="product-img-wrapper">
-          <img src={product.image} alt={product.name} />
+          <img src={product.image || undefined} alt={product.name} />
           <span className="badge product-badge">{product.category}</span>
         </div>
         <div className="p-4 d-flex flex-column flex-grow-1">
@@ -20,7 +20,7 @@ export default function ProductCard({ product, onAdd, isNew }) {
           <p className="text-muted flex-grow-1 lh-base mb-4 text-break">{product.description}</p>
           <div className="pt-3 border-top">
             <button className="btn btn-brand-dark w-100 py-3 fw-bold rounded-3"
-              data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
+              disabled={disabled} data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas"
               onClick={() => onAdd(product)}>
               <i aria-hidden="true" className="bi bi-bag-plus me-2" />
               Add to Cart
